@@ -815,8 +815,6 @@
     <string name="enable_eye_protection_summary">تعطيل تغيير السمة الديناميكي واستخدام سمة حماية العين لجميع الخدمات</string>
     <string name="enable_eye_protection_title">تفعيل حماية العين</string>
     <string name="account">الحساب</string>
-    <string name="settings_category_niconico_account_title">حساب NicoNico</string>
-    <string name="settings_category_bilibili_account_title">حساب BiliBili</string>
     <string name="settings_category_youtube_account_title">حساب YouTube</string>
     <string name="login_warning">لن تُستخدم الرموز إلا عند الحاجة</string>
     <string name="login_title">تسجيل الدخول</string>

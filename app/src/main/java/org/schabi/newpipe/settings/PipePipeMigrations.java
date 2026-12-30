@@ -7,6 +7,7 @@ import android.content.res.Configuration;
 import androidx.preference.PreferenceManager;
 
 import org.schabi.newpipe.R;
+import org.schabi.newpipe.util.DeviceUtils;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -183,8 +184,7 @@ public final class PipePipeMigrations {
                 context.getString(R.string.list_view_mode_value));
         final SharedPreferences.Editor editor = preferences.edit();
         final Configuration configuration = context.getResources().getConfiguration();
-        final boolean isLargeScreen = configuration.isLayoutSizeAtLeast(
-                Configuration.SCREENLAYOUT_SIZE_LARGE);
+        final boolean isLargeScreen = DeviceUtils.isLargeScreen(configuration);
         final boolean isAuto = listMode.equals(context.getString(R.string.list_view_mode_auto_key));
         final boolean isCard = listMode.equals(context.getString(R.string.list_view_mode_card_key));
         final boolean isList = listMode.equals(context.getString(R.string.list_view_mode_list_key));
@@ -204,8 +204,13 @@ public final class PipePipeMigrations {
             editor.putString(context.getString(R.string.grid_columns_key), "4");
             editor.putString(context.getString(R.string.grid_columns_landscape_key), "8");
         } else if (isLargeScreen) {
+            // about 240dp per column: 4 on a 1024x600 head unit, 5 on 1280x720
+            final int landscapeWidthDp = Math.max(configuration.screenWidthDp,
+                    configuration.screenHeightDp);
+            final int columns = Math.max(3, Math.min(6, landscapeWidthDp / 240));
             editor.putString(context.getString(R.string.grid_columns_key), "3");
-            editor.putString(context.getString(R.string.grid_columns_landscape_key), "6");
+            editor.putString(context.getString(R.string.grid_columns_landscape_key),
+                    String.valueOf(columns));
         } else {
             editor.putString(context.getString(R.string.grid_columns_key), "2");
             editor.putString(context.getString(R.string.grid_columns_landscape_key), "4");

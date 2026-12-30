@@ -222,7 +222,7 @@ class PlayerPlaybackStateController(private val player: Player) {
 
         player.binding.playbackSeekBar.isEnabled = false
         player.binding.playbackSeekBar.thumb.colorFilter =
-            PorterDuffColorFilter(Color.RED, PorterDuff.Mode.SRC_IN)
+            PorterDuffColorFilter(Color.WHITE, PorterDuff.Mode.SRC_IN)
 
         player.binding.loadingPanel.setBackgroundColor(Color.BLACK)
         player.binding.loadingPanel.animate(true, 0L)
@@ -254,7 +254,7 @@ class PlayerPlaybackStateController(private val player: Player) {
 
         player.binding.playbackSeekBar.isEnabled = true
         player.binding.playbackSeekBar.thumb.colorFilter =
-            PorterDuffColorFilter(Color.RED, PorterDuff.Mode.SRC_IN)
+            PorterDuffColorFilter(Color.WHITE, PorterDuff.Mode.SRC_IN)
 
         player.binding.loadingPanel.visibility = View.GONE
 

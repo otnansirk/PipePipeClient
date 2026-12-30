@@ -16,7 +16,12 @@
         <item name="actionColor">@color/white</item>
         <item name="floatingActionButtonStyle">@style/FloatingActionButtonTheme</item>
         <item name="toolbarSearchColor">@color/white</item>
-        <item name="colorControlActivated">?attr/colorPrimary</item>
+        <item name="colorControlActivated">?attr/colorAccent</item>
+        <item name="alertDialogTheme">@style/RoundedAlertDialogTheme</item>
+        <item name="android:alertDialogTheme">@style/RoundedAlertDialogTheme</item>
+    </style>
+    <style name="RoundedAlertDialogTheme" parent="ThemeOverlay.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
     </style>
     <style name="Base" parent="Base.V19"/>
 
@@ -53,10 +58,11 @@
         <item name="colorPrimaryDark">@color/dark_youtube_primary_color</item>
         <item name="colorAccent">@color/dark_youtube_accent_color</item>
         <item name="colorOnSurface">@color/white</item>
-        <item name="android:textColorPrimary">@color/white</item>
-        <item name="android:textColorSecondary">@color/white_secondary</item>
-        <item name="android:textColorTertiary">@color/white_secondary</item>
+        <item name="android:textColorPrimary">@color/obsidian_text</item>
+        <item name="android:textColorSecondary">@color/obsidian_text_muted</item>
+        <item name="android:textColorTertiary">@color/obsidian_text_muted</item>
         <item name="android:windowBackground">@color/dark_background_color</item>
+        <item name="colorBackgroundFloating">@color/dark_dialog_background_color</item>
         <item name="windowBackground">@color/dark_background_color</item>
         <item name="bottomSheetDialogTheme">@style/BottomSheetDialogTheme.Dark.Base</item>
 
@@ -79,6 +85,8 @@
 
     <!-- Black Theme -->
     <style name="Base.V19.BlackTheme" parent="DarkTheme">
+        <item name="colorPrimary">@color/black_background_color</item>
+        <item name="colorPrimaryDark">@color/black_background_color</item>
         <item name="android:windowBackground">@color/black_background_color</item>
         <item name="windowBackground">@color/black_background_color</item>
         <item name="bottomSheetDialogTheme">@style/BottomSheetDialogTheme.Black</item>

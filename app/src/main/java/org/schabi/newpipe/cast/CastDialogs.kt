@@ -35,8 +35,6 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -58,7 +56,7 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.preference.PreferenceManager
 import org.schabi.newpipe.R
-import org.schabi.newpipe.util.ThemeHelper
+import org.schabi.newpipe.info_list.PipePipeComposeTheme
 
 /** Device picker and remote control panel for casting to another PipePipe. */
 object CastDialogs {
@@ -87,10 +85,9 @@ object CastDialogs {
      */
     private class Host(val activity: AppCompatActivity) {
         private var screen by mutableStateOf<Screen?>(null)
-        private val isLight = ThemeHelper.isLightThemeSelected(activity)
         private val view = ComposeView(activity).apply {
             setContent {
-                MaterialTheme(colorScheme = if (isLight) lightColorScheme() else darkColorScheme()) {
+                PipePipeComposeTheme(activity) {
                     screen?.let { s -> androidx.compose.runtime.key(s) { Dialog(onDismissRequest = { dismiss() }) { s.Content() } } }
                 }
             }

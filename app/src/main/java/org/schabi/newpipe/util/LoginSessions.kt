@@ -92,20 +92,6 @@ object LoginSessions {
         App.reconcileYoutubePlayerClient(ctx)
     }
 
-    @JvmStatic
-    fun bilibili(context: Context) = Account(
-        "BiliBili", defaultPrefs(context), context.getString(R.string.bilibili_cookies_key),
-        "https://www.bilibili.com/", "https://www.bilibili.com/", "SESSDATA",
-        listOf("https://www.bilibili.com/", "https://passport.bilibili.com/"),
-    )
-
-    @JvmStatic
-    fun niconico(context: Context) = Account(
-        "NicoNico", defaultPrefs(context), context.getString(R.string.niconico_cookies_key),
-        "https://www.nicovideo.jp/", "https://www.nicovideo.jp/", "user_session",
-        listOf("https://www.nicovideo.jp/", "https://account.nicovideo.jp/"),
-    )
-
     fun plugin(context: Context, manifest: PluginManifest): Account? {
         val login = manifest.login ?: return null
         if (login.type != PluginLogin.Type.COOKIE) return null
@@ -121,7 +107,7 @@ object LoginSessions {
     }
 
     private fun all(context: Context): List<Account> =
-        listOf(youtube(context), bilibili(context), niconico(context)) +
+        listOf(youtube(context)) +
             PluginManager.getLoadedManifests().mapNotNull { plugin(context, it) }
 
     /**

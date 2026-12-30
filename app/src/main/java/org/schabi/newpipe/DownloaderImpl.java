@@ -17,7 +17,6 @@ import org.schabi.newpipe.extractor.localization.Localization;
 import org.schabi.newpipe.extractor.exceptions.AntiBotException;
 import org.schabi.newpipe.extractor.exceptions.ParsingException;
 import org.schabi.newpipe.extractor.exceptions.ReCaptchaException;
-import org.schabi.newpipe.extractor.services.bilibili.BilibiliService;
 import org.schabi.newpipe.util.CookieUtils;
 import org.schabi.newpipe.util.InfoCache;
 import org.schabi.newpipe.util.TLSSocketFactoryCompat;
@@ -41,7 +40,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static org.schabi.newpipe.MainActivity.DEBUG;
-import static org.schabi.newpipe.extractor.services.bilibili.BilibiliService.WWW_REFERER;
 
 public final class DownloaderImpl extends Downloader {
     public static final String USER_AGENT
@@ -383,33 +381,12 @@ public final class DownloaderImpl extends Downloader {
      */
     public long getContentLength(final String url) throws IOException {
         try {
-            final boolean isBilibili = BilibiliService.isBiliBiliDownloadUrl(url);
-            final Map<String, List<String>> bilibiliHeaders = isBilibili ? BilibiliService.getUserAgentHeaders(WWW_REFERER) : null;
-            final Response response = head(url, bilibiliHeaders);
-            if (isBilibili && response.responseCode() >= 400) {
-                // some Bilibili edge nodes do not implement HEAD,
-                // fall back to a single byte range GET probe
-                return getContentLengthViaRangeProbe(url, bilibiliHeaders);
-            }
-            return Long.parseLong(response.getHeader("Content-Length"));
+            return Long.parseLong(head(url).getHeader("Content-Length"));
         } catch (final NumberFormatException e) {
             throw new IOException("Invalid content length", e);
         } catch (final AntiBotException e) {
             throw new IOException(e);
         }
-    }
-
-    private long getContentLengthViaRangeProbe(final String url,
-                                               @Nullable final Map<String, List<String>> headers)
-            throws IOException, AntiBotException {
-        final Map<String, List<String>> probeHeaders = new LinkedHashMap<>(headers);
-        probeHeaders.put("Range", Collections.singletonList("bytes=0-0"));
-        final Response response = get(url, probeHeaders);
-        final String contentRange = response.getHeader("Content-Range");
-        if (response.responseCode() == 206 && contentRange != null && contentRange.contains("/")) {
-            return Long.parseLong(contentRange.substring(contentRange.lastIndexOf('/') + 1).trim());
-        }
-        return Long.parseLong(response.getHeader("Content-Length"));
     }
 
     @Override

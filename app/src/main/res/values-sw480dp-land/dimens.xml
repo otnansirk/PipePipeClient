@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Landscape tablets and 9-10 inch car head units: touch targets sized for arm's length -->
+<resources>
+    <bool name="use_tab_rail">true</bool>
+
+    <dimen name="player_main_button_size">52dp</dimen>
+    <dimen name="player_main_icon_padding">11dp</dimen>
+    <dimen name="player_main_play_size">88dp</dimen>
+    <dimen name="player_main_skip_size">60dp</dimen>
+    <dimen name="player_main_text_size">17sp</dimen>
+    <dimen name="player_main_title_text_size">19sp</dimen>
+    <dimen name="player_main_channel_text_size">15sp</dimen>
+
+    <dimen name="detail_control_text_size">14sp</dimen>
+    <dimen name="detail_control_height">64dp</dimen>
+</resources>

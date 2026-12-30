@@ -866,8 +866,6 @@ PipePipe предлагает две стратегии загрузки лен�
     <string name="enable_eye_protection_summary">Отключить динамические темы и использовать режим защиты зрения для всех сервисов</string>
     <string name="enable_eye_protection_title">Защита зрения</string>
     <string name="account">Аккаунт</string>
-    <string name="settings_category_niconico_account_title">Аккаунт NicoNico</string>
-    <string name="settings_category_bilibili_account_title">Аккаунт BiliBili</string>
     <string name="settings_category_youtube_account_title">Аккаунт YouTube</string>
     <string name="login_warning">Токены будут использоваться только при необходимости</string>
     <string name="login_title">Войти</string>

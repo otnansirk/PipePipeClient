@@ -19,11 +19,14 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
+import androidx.core.graphics.ColorUtils;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentStatePagerAdapterMenuWorkaround;
@@ -86,7 +89,7 @@ public class MainFragment extends BaseFragment
 
         prefs = PreferenceManager.getDefaultSharedPreferences(requireContext());
         mainTabsPositionKey = getString(R.string.main_tabs_position_key);
-        mainTabsPositionBottom = prefs.getBoolean(mainTabsPositionKey, false);
+        mainTabsPositionBottom = prefs.getBoolean(mainTabsPositionKey, true);
 
     }
 
@@ -129,7 +132,7 @@ public class MainFragment extends BaseFragment
             setupTabs();
         }
 
-        final boolean newMainTabsPosition = prefs.getBoolean(mainTabsPositionKey, false);
+        final boolean newMainTabsPosition = prefs.getBoolean(mainTabsPositionKey, true);
         if (mainTabsPositionBottom != newMainTabsPosition) {
             mainTabsPositionBottom = newMainTabsPosition;
             updateTabLayoutPosition();
@@ -221,6 +224,42 @@ public class MainFragment extends BaseFragment
                 tabToSet.setContentDescription(tab.getTabName(requireContext()));
             }
         }
+        updateTabRail();
+    }
+
+    private boolean isTabRailUsed() {
+        return mainTabsPositionBottom && getResources().getBoolean(R.bool.use_tab_rail);
+    }
+
+    /** On wide screens the main tabs sit in a rail on the side, to keep the height for videos. */
+    private void updateTabRail() {
+        final LinearLayout rail = binding.mainTabRail;
+        rail.removeAllViews();
+        final boolean showRail = isTabRailUsed() && tabsList.size() > 1;
+        binding.mainTabRailScroll.setVisibility(showRail ? View.VISIBLE : View.GONE);
+        if (!showRail) {
+            return;
+        }
+        for (int i = 0; i < tabsList.size(); i++) {
+            final int position = i;
+            final Tab tab = tabsList.get(i);
+            final ImageButton button = (ImageButton) getLayoutInflater()
+                    .inflate(R.layout.main_tab_rail_item, rail, false);
+            button.setImageResource(tab.getTabIconRes(requireContext()));
+            button.setImageTintList(getTabIconColors(ThemeHelper.resolveColorFromAttr(
+                    requireContext(), android.R.attr.colorAccent)));
+            button.setContentDescription(tab.getTabName(requireContext()));
+            button.setSelected(i == binding.pager.getCurrentItem());
+            button.setOnClickListener(v -> binding.pager.setCurrentItem(position));
+            rail.addView(button);
+        }
+    }
+
+    /** The selected tab keeps the full color, the others are dimmed. */
+    private static ColorStateList getTabIconColors(final int color) {
+        return new ColorStateList(
+                new int[][]{{android.R.attr.state_selected}, {}},
+                new int[]{color, ColorUtils.setAlphaComponent(color, 128)});
     }
 
     private void updateTitleForTab(final int tabPosition) {
@@ -244,6 +283,7 @@ public class MainFragment extends BaseFragment
         tabLayout.setSelectedTabIndicatorGravity(
                 bottom ? INDICATOR_GRAVITY_TOP : INDICATOR_GRAVITY_BOTTOM);
 
+        tabParams.height = isTabRailUsed() ? 0 : ViewGroup.LayoutParams.WRAP_CONTENT;
         tabLayout.setLayoutParams(tabParams);
         viewPager.setLayoutParams(pagerParams);
 
@@ -254,8 +294,9 @@ public class MainFragment extends BaseFragment
                 ? ThemeHelper.resolveColorFromAttr(requireContext(), android.R.attr.colorAccent)
                 : Color.WHITE;
         tabLayout.setTabRippleColor(ColorStateList.valueOf(iconColor).withAlpha(32));
-        tabLayout.setTabIconTint(ColorStateList.valueOf(iconColor));
+        tabLayout.setTabIconTint(getTabIconColors(iconColor));
         tabLayout.setSelectedTabIndicatorColor(iconColor);
+        updateTabRail();
     }
 
     @Override
@@ -267,6 +308,9 @@ public class MainFragment extends BaseFragment
         // closing it is deferred until scrolling has settled to avoid dropping frames
         closeToolbarFilterOnIdle = true;
         updateTitleForTab(selectedTab.getPosition());
+        for (int i = 0; i < binding.mainTabRail.getChildCount(); i++) {
+            binding.mainTabRail.getChildAt(i).setSelected(i == selectedTab.getPosition());
+        }
     }
 
     @Override

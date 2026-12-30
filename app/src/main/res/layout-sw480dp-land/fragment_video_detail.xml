@@ -654,7 +654,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom|center"
                 app:tabIndicatorGravity="top"
-                app:tabIconTint="?attr/colorAccent"
+                app:tabIconTint="@color/tab_icon_tint"
                 app:tabBackground="?attr/windowBackground"
                 app:tabGravity="fill"
                 app:elevation="16dp"/>

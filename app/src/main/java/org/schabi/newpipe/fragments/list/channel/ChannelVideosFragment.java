@@ -21,7 +21,6 @@ import android.widget.ImageButton;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
-import androidx.core.content.ContextCompat;
 
 import com.google.android.material.snackbar.Snackbar;
 import com.jakewharton.rxbinding4.view.RxView;
@@ -380,12 +379,14 @@ public class ChannelVideosFragment extends BaseListInfoFragment<StreamInfoItem, 
         final int backgroundDuration = isButtonVisible ? 300 : 0;
         final int textDuration = isButtonVisible ? 200 : 0;
 
-        final int subscribeBackground = ThemeHelper
-                .resolveColorFromAttr(activity, R.attr.colorPrimary);
-        final int subscribeText = ContextCompat.getColor(activity, R.color.subscribe_text_color);
-        final int subscribedBackground = ContextCompat
-                .getColor(activity, R.color.subscribed_background_color);
-        final int subscribedText = ContextCompat.getColor(activity, R.color.subscribed_text_color);
+        final int subscribeBackground = ThemeHelper.resolveColorFromAttr(activity,
+                android.R.attr.colorAccent);
+        final int subscribeText = ThemeHelper.resolveColorFromAttr(activity,
+                R.attr.windowBackground);
+        final int subscribedBackground = ThemeHelper.resolveColorFromAttr(activity,
+                R.attr.card_item_contrast_color);
+        final int subscribedText = ThemeHelper.resolveColorFromAttr(activity,
+                android.R.attr.textColorSecondary);
 
         if (!isSubscribed) {
             headerBinding.channelSubscribeButton.setText(R.string.subscribe_button_title);

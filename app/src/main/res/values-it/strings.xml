@@ -587,8 +587,6 @@
 <string name="enable_eye_protection_summary">Disabilita il cambio dinamico del tema e utilizza un tema per protezione occhi per tutti i servizi</string>
 <string name="enable_eye_protection_title">Abilita la protezione occhi</string>
 <string name="account">Account</string>
-<string name="settings_category_niconico_account_title">Account NicoNico</string>
-<string name="settings_category_bilibili_account_title">Account BiliBili</string>
 <string name="settings_category_youtube_account_title">Account YouTube</string>
 <string name="login_warning">I token saranno utilizzati solo quando necessario</string>
 <string name="login_title">Accedi</string>
@@ -978,7 +976,6 @@
 <string name="rotate_fullscreen_to_video_orientation_summary">Ruota lo schermo in verticale o in orizzontale in base al video mentre è a schermo intero</string>
 <string name="rotation_controls_fullscreen_title">Passa automaticamente a schermo intero alla rotazione</string>
 <string name="rotation_controls_fullscreen_summary">Quando la rotazione automatica del sistema è attivata, ruotando in orizzontale si entra a schermo intero e ruotando in verticale si esce dallo schermo intero</string>
-<string name="niconico_login_summary">I token verranno utilizzati solo quando necessario. La pagina di accesso potrebbe non funzionare su dispositivi meno recenti con una WebView obsoleta.</string>
 <string name="minimize_gesture_control_title">Scorri verso il basso per ridurre a icona</string>
 <string name="minimize_gesture_control_summary">Scorri verso il basso sul lettore per ridurlo a mini player — %s</string>
 <string name="minimize_gesture_none_description">Disattivato</string>

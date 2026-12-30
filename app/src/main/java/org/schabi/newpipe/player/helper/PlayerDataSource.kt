@@ -1,7 +1,6 @@
 package org.schabi.newpipe.player.helper
 
 import android.content.Context
-import android.net.Uri
 import com.google.android.exoplayer2.source.ProgressiveMediaSource
 import com.google.android.exoplayer2.source.SingleSampleMediaSource
 import com.google.android.exoplayer2.source.dash.DashMediaSource
@@ -15,33 +14,20 @@ import com.google.android.exoplayer2.source.smoothstreaming.SsMediaSource
 import com.google.android.exoplayer2.extractor.ts.DefaultTsPayloadReaderFactory
 import com.google.android.exoplayer2.upstream.DataSource
 import com.google.android.exoplayer2.upstream.DefaultDataSource
-import com.google.android.exoplayer2.upstream.DefaultLoadErrorHandlingPolicy
-import com.google.android.exoplayer2.upstream.ResolvingDataSource
 import com.google.android.exoplayer2.upstream.TransferListener
 import com.google.android.exoplayer2.upstream.cache.CacheKeyFactory
-import com.grack.nanojson.JsonParser
-import com.grack.nanojson.JsonParserException
-import org.jsoup.Jsoup
-import org.schabi.newpipe.DownloaderImpl
-import org.schabi.newpipe.extractor.exceptions.ParsingException
-import org.schabi.newpipe.extractor.exceptions.AntiBotException
-import org.schabi.newpipe.extractor.services.niconico.NicoWebSocketClient
-import org.schabi.newpipe.extractor.services.niconico.NiconicoService
 import org.schabi.newpipe.extractor.services.youtube.dashmanifestcreators.YoutubeOtfDashManifestCreator
 import org.schabi.newpipe.extractor.services.youtube.dashmanifestcreators.YoutubePostLiveStreamDvrDashManifestCreator
 import org.schabi.newpipe.extractor.services.youtube.dashmanifestcreators.YoutubeProgressiveDashManifestCreator
 import org.schabi.newpipe.player.datasource.YoutubeHttpDataSource
 import java.io.IOException
-import java.net.URI
-import java.util.concurrent.TimeUnit
 
 /**
  * Builds the ExoPlayer media source factories used by the player.
  *
  * Every factory is created on demand from immutable parts, so the request headers of one
  * stream never end up on the requests of another. Media requests go through
- * [PurifiedHttpDataSource], except YouTube which needs [YoutubeHttpDataSource] and NicoNico
- * live which needs [NiconicoLiveHttpDataSource].
+ * [PurifiedHttpDataSource], except YouTube which needs [YoutubeHttpDataSource].
  */
 class PlayerDataSource(
     private val context: Context,
@@ -50,8 +36,6 @@ class PlayerDataSource(
 ) {
     private val continueLoadingCheckIntervalBytes =
         PlayerHelper.getProgressiveLoadIntervalBytes(context)
-
-    private var nicoWebSocketClient: NicoWebSocketClient? = null
 
     init {
         YoutubeProgressiveDashManifestCreator.getCache()
@@ -178,85 +162,6 @@ class PlayerDataSource(
         .setUserAgentForNonMobileStreams(userAgent)
 
     // endregion
-    // region NicoNico
-
-    /** NicoNico VOD HLS, sent with the session [cookie] and the platform's user agent. */
-    fun nicoHlsFactory(cookie: String): HlsMediaSource.Factory {
-        val http = PurifiedHttpDataSource.Factory()
-            .setDefaultRequestProperties(mapOf("Cookie" to cookie))
-        return HlsMediaSource.Factory(cached(http))
-    }
-
-    fun nicoLiveHlsFactory(liveUrl: String): HlsMediaSource.Factory {
-        val httpFactory = NiconicoLiveHttpDataSource.Factory(liveUrl)
-            .setDefaultRequestProperties(NICO_LIVE_HEADERS)
-            .setTransferListener(transferListener)
-        val resolving = ResolvingDataSource.Factory(
-            NiconicoLiveDataSource.Factory(context, httpFactory)
-        ) { dataSpec ->
-            if (dataSpec.uri.toString().contains(NICO_LIVE_WATCH)) {
-                try {
-                    val streamData = fetchNicoLiveStreamData(dataSpec.uri.toString())
-                    httpFactory.setDefaultRequestProperty("Cookie", streamData.cookie)
-                    dataSpec.withUri(Uri.parse(streamData.url))
-                } catch (e: ParsingException) {
-                    throw RuntimeException(e)
-                } catch (e: AntiBotException) {
-                    throw RuntimeException(e)
-                } catch (e: JsonParserException) {
-                    throw RuntimeException(e)
-                }
-            } else {
-                dataSpec
-            }
-        }
-        return HlsMediaSource.Factory(resolving)
-            .setAllowChunklessPreparation(true)
-            .setPlaylistTrackerFactory(::stuckTolerantPlaylistTracker)
-            .setLoadErrorHandlingPolicy(DefaultLoadErrorHandlingPolicy())
-    }
-
-    private class NicoLiveStreamData(val url: String, val cookie: String)
-
-    @Throws(
-        ParsingException::class,
-        IOException::class,
-        AntiBotException::class,
-        JsonParserException::class,
-    )
-    private fun fetchNicoLiveStreamData(url: String): NicoLiveStreamData {
-        val page = Jsoup.parse(DownloaderImpl.getInstance().get(url).responseBody())
-        val webSocketUrl = JsonParser.`object`()
-            .from(page.select("script#embedded-data").attr("data-props"))
-            .getObject("site").getObject("relive").getString("webSocketUrl")
-        disconnectWebSocketClients()
-        val client = NicoWebSocketClient(
-            URI.create(webSocketUrl), NiconicoService.getWebSocketHeaders()
-        )
-        nicoWebSocketClient = client
-        val webSocketClient = client.webSocketClient
-        webSocketClient.connect()
-        val startTime = System.nanoTime()
-        do {
-            val liveUrl = client.url
-            val streamCookie = client.streamCookie
-            if (liveUrl != null && !streamCookie.isNullOrEmpty()) {
-                return NicoLiveStreamData(liveUrl, streamCookie)
-            }
-        } while (TimeUnit.NANOSECONDS.toSeconds(System.nanoTime() - startTime) <= 10)
-        webSocketClient.close()
-        throw RuntimeException("Failed to get live url")
-    }
-
-    fun disconnectWebSocketClients() {
-        try {
-            nicoWebSocketClient?.disconnect()
-        } catch (ignored: Exception) {
-        }
-    }
-
-    // endregion
-
     companion object {
         const val LIVE_STREAM_EDGE_GAP_MILLIS = 10000
 
@@ -276,13 +181,6 @@ class PlayerDataSource(
         private const val MAXIMUM_SIZE_CACHED_GENERATED_MANIFESTS_PER_CACHE = 500
 
         private const val USER_AGENT_HEADER = "User-Agent"
-        private const val NICO_LIVE_WATCH = "live.nicovideo.jp/watch"
-        private val NICO_LIVE_HEADERS = mapOf(
-            "Referer" to "https://live.nicovideo.jp",
-            "Origin" to "https://live.nicovideo.jp",
-            "User-Agent" to "Mozilla/5.0 (Windows NT 10.0; Win64; x64) " +
-                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/89.0.4389.90 Safari/537.36",
-        )
 
         private fun stuckTolerantPlaylistTracker(
             dataSourceFactory: com.google.android.exoplayer2.source.hls.HlsDataSourceFactory,

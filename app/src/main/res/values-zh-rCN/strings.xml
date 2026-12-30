@@ -682,8 +682,6 @@
 <string name="enable_eye_protection_summary">禁用动态主题更改并为所有服务使用护眼主题</string>
 <string name="enable_eye_protection_title">启用护眼模式</string>
 <string name="account">账户</string>
-<string name="settings_category_niconico_account_title">NicoNico 账户</string>
-<string name="settings_category_bilibili_account_title">BiliBili 账户</string>
 <string name="login_warning">只有在必要时才会使用令牌</string>
 <string name="login_title">登录</string>
 <string name="logout_title">退出登录</string>
@@ -1050,7 +1048,6 @@
 <string name="rotate_fullscreen_to_video_orientation_summary">在全屏模式下，根据视频将屏幕旋转为竖屏或横屏</string>
 <string name="rotation_controls_fullscreen_title">旋转时自动切换全屏</string>
 <string name="rotation_controls_fullscreen_summary">系统自动旋转开启时，旋转到横屏会进入全屏，旋转到竖屏会退出全屏</string>
-<string name="niconico_login_summary">Token 仅在必要时使用。登录页面可能无法在 WebView 过时的老旧设备上运行。</string>
 <string name="minimize_gesture_control_title">向下滑动以最小化</string>
 <string name="minimize_gesture_control_summary">在播放器上向下滑动将其折叠为迷你播放器 — %s</string>
 <string name="minimize_gesture_none_description">已禁用</string>

@@ -69,7 +69,7 @@ public class LocalPlaylistStreamItemHolder extends LocalItemHolder {
 
         if (item.getStreamEntity().isPaid()) {
             itemDurationView.setText(R.string.paid_video);
-            itemDurationView.setBackgroundColor(ContextCompat.getColor(itemBuilder.getContext(),
+            itemDurationView.setBackgroundTintList(ContextCompat.getColorStateList(itemBuilder.getContext(),
                     R.color.paid_video_background_color));
             itemDurationView.setVisibility(View.VISIBLE);
             if (item.getProgressMillis() > 0 && item.getStreamEntity().getDuration() > 0) {
@@ -83,7 +83,7 @@ public class LocalPlaylistStreamItemHolder extends LocalItemHolder {
         } else if (item.getStreamEntity().getDuration() > 0) {
             itemDurationView.setText(Localization
                     .getDurationString(item.getStreamEntity().getDuration()));
-            itemDurationView.setBackgroundColor(ContextCompat.getColor(itemBuilder.getContext(),
+            itemDurationView.setBackgroundTintList(ContextCompat.getColorStateList(itemBuilder.getContext(),
                     R.color.duration_background_color));
             itemDurationView.setVisibility(View.VISIBLE);
 

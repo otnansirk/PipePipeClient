@@ -807,8 +807,6 @@
     <string name="enable_eye_protection_summary">Inaktivera dynamiska temabyten och använd ett ögonvänligt tema för alla tjänster</string>
     <string name="enable_eye_protection_title">Aktivera ögonvänligt tema</string>
     <string name="account">Konto</string>
-    <string name="settings_category_niconico_account_title">NicoNico-konto</string>
-    <string name="settings_category_bilibili_account_title">BiliBili-konto</string>
     <string name="settings_category_youtube_account_title">YouTube-konto</string>
     <string name="login_warning">Åtkomsttoken används bara vid behov</string>
     <string name="login_title">Logga in</string>
@@ -1063,7 +1061,6 @@
     <string name="rotate_fullscreen_to_video_orientation_summary">Rotera skärmen till stående eller liggande läge utifrån videon i helskärmsläge</string>
     <string name="rotation_controls_fullscreen_title">Växla helskärmsläge automatiskt vid rotation</string>
     <string name="rotation_controls_fullscreen_summary">När systemets automatiska rotation är aktiverad öppnas helskärmsläget när du vrider till liggande och avslutas när du vrider till stående</string>
-    <string name="niconico_login_summary">Åtkomsttoken används bara vid behov. Inloggningssidan kanske inte fungerar på äldre enheter med en föråldrad WebView.</string>
     <string name="minimize_gesture_control_title">Svep nedåt för att minimera</string>
     <string name="minimize_gesture_control_summary">Svep nedåt på spelaren för att minimera den till minispelaren — %s</string>
     <string name="minimize_gesture_none_description">Inaktiverat</string>

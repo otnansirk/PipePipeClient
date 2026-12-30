@@ -215,10 +215,6 @@ public class SettingsActivity extends AppCompatActivity implements
     private static java.util.function.Supplier<Fragment> accountSettingsFactory(final int serviceId) {
         if (serviceId == ServiceList.YouTube.getServiceId()) {
             return YouTubeAccountSettingsFragment::new;
-        } else if (serviceId == ServiceList.BiliBili.getServiceId()) {
-            return BiliBiliAccountSettingsFragment::new;
-        } else if (serviceId == ServiceList.NicoNico.getServiceId()) {
-            return NicoNicoAccountSettingsFragment::new;
         }
         final PluginManifest manifest = PluginManager.INSTANCE.getLoadedManifest(serviceId);
         if (manifest != null && manifest.getLogin() != null) {

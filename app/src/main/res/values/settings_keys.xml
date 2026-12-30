@@ -244,7 +244,7 @@
     <string name="dark_theme_key">dark_theme</string>
     <string name="black_theme_key">black_theme</string>
     <string name="auto_device_theme_key">auto_device_theme</string>
-    <string name="default_theme_value">@string/auto_device_theme_key</string>
+    <string name="default_theme_value">@string/dark_theme_key</string>
     <string name="default_night_theme_value">@string/dark_theme_key</string>
     <string-array name="theme_values_list">
         <item>@string/light_theme_key</item>
@@ -1441,18 +1441,12 @@
     <string name="enable_eye_protection_key">enable_eye_protection_key</string>
     <string name="logout_key">logout_key</string>
     <string name="login_key">login_key</string>
-    <string name="niconico_cookies_key">niconico_cookies_key</string>
     <string name="youtube_cookies_key">youtube_cookies_key</string>
-    <string name="bilibili_cookies_key">bilibili_cookies_key</string>
     <string name="bullet_comments_font_key">bullet_comments_font_key</string>
     <string name="bullet_comments_opacity_key">bullet_comments_opacity_key</string>
     <string name="toggle_show_future_items_key">toggle_show_future_items_key</string>
     <string name="auto_background_play_key">auto_background_play_key</string>
-    <string name="override_cookies_bilibili_key">override_cookies_bilibili_key</string>
-    <string name="override_cookies_niconico_key">override_cookies_niconico_key</string>
     <string name="override_cookies_youtube_key">override_cookies_youtube_key</string>
-    <string name="override_cookies_bilibili_value_key">override_cookies_bilibili_value_key</string>
-    <string name="override_cookies_niconico_value_key">override_cookies_niconico_value_key</string>
     <string name="override_cookies_youtube_value_key">override_cookies_youtube_value_key</string>
     <string name="auto_queue_partition_key">auto_queue_partition_key</string>
     <string-array name="font_list">
@@ -1460,7 +1454,6 @@
         <item>sans-serif</item>
         <item>serif</item>
         <item>monospace</item>
-        <item>LXGW WenKai Screen</item>
     </string-array>
 
     <!-- ExoPlayer settings -->
@@ -1493,16 +1486,6 @@
 
 
     <!-- Accounts Cookies -->
-    <string name="cookie_functions_bilibili_key">cookie_functions_bilibili_key</string>
-    <string name="cookie_functions_niconico_key">cookie_functions_niconico_key</string>
-    <string-array name="cookie_functions_bilibili_entries">
-        <item>@string/high_res</item>
-        <item>@string/ai_subtitle</item>
-    </string-array>
-    <string-array name="cookie_functions_bilibili_values">
-        <item>high_res</item>
-        <item>ai_subtitle</item>
-    </string-array>
     <string name="playlist_sort_mode_key">playlist_sort_mode_key</string>
     <string name="sleep_timer_length_key">sleep_timer_length_key</string>
     <string-array name="sleep_timer_length_key">

@@ -821,8 +821,6 @@
     <string name="enable_eye_protection_summary">Dezactivează schimbarea dinamică a temei și folosește o temă de protecție a ochilor pentru toate serviciile</string>
     <string name="enable_eye_protection_title">Activează protecția ochilor</string>
     <string name="account">Cont</string>
-    <string name="settings_category_niconico_account_title">Cont NicoNico</string>
-    <string name="settings_category_bilibili_account_title">Cont BiliBili</string>
     <string name="settings_category_youtube_account_title">Cont YouTube</string>
     <string name="login_warning">Tokenurile vor fi folosite doar când este necesar</string>
     <string name="login_title">Autentificare</string>
@@ -1126,7 +1124,6 @@
     <string name="rotate_fullscreen_to_video_orientation_summary">Rotește ecranul în portret sau peisaj în funcție de videoclip în timpul ecranului complet</string>
     <string name="rotation_controls_fullscreen_title">Comută automat ecranul complet la rotire</string>
     <string name="rotation_controls_fullscreen_summary">Când rotația automată a sistemului este activată, rotirea în peisaj intră în ecran complet, iar rotirea în portret iese din ecranul complet</string>
-    <string name="niconico_login_summary">Tokenurile vor fi folosite doar când este necesar. Pagina de autentificare poate să nu funcționeze pe dispozitive mai vechi cu WebView învechit.</string>
     <string name="minimize_gesture_control_title">Glisați în jos pentru a minimiza</string>
     <string name="minimize_gesture_control_summary">Glisați în jos pe player pentru a-l restrânge în mini-player — %s</string>
     <string name="minimize_gesture_none_description">Dezactivat</string>

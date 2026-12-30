@@ -6,7 +6,6 @@ import org.schabi.newpipe.extractor.NewPipe;
 import org.schabi.newpipe.extractor.StreamingService;
 import org.schabi.newpipe.extractor.exceptions.ExtractionException;
 import org.schabi.newpipe.extractor.exceptions.ParsingException;
-import org.schabi.newpipe.extractor.services.bilibili.BilibiliService;
 import org.schabi.newpipe.extractor.stream.AudioStream;
 import org.schabi.newpipe.extractor.stream.Stream;
 import org.schabi.newpipe.extractor.stream.StreamExtractor;
@@ -26,7 +25,6 @@ import us.shandian.giga.get.DownloadMission.HttpError;
 import us.shandian.giga.util.Utility;
 
 import static us.shandian.giga.get.DownloadMission.ERROR_RESOURCE_GONE;
-import static us.shandian.giga.util.Utility.setRequestPropertyIfDownloadingBilibili;
 
 import com.grack.nanojson.JsonParserException;
 
@@ -207,7 +205,6 @@ public class DownloadMissionRecover extends Thread {
         try {
             mConn = mMission.openConnection(url, headers, true, mMission.length - 10, mMission.length);
             mConn.setRequestProperty("If-Range", mRecovery.getValidateCondition());
-            setRequestPropertyIfDownloadingBilibili(url, mConn);
             mMission.establishConnection(mID, mConn);
 
             int code = mConn.getResponseCode();
@@ -389,7 +386,6 @@ public class DownloadMissionRecover extends Thread {
             mConn = mMission.openConnection(mMission.current, true, -1, -1);
             mMission.establishConnection(mID, mConn);
 
-            // 206: bilibili urls probe reachability with a range GET instead of HEAD
             int code = mConn.getResponseCode();
             if (code == 200 || code == 206) return true;
         } catch (Exception e) {

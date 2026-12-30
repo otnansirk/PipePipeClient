@@ -16,8 +16,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -30,7 +28,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.DialogFragment
 import org.schabi.newpipe.R
-import org.schabi.newpipe.util.ThemeHelper
+import org.schabi.newpipe.info_list.PipePipeComposeTheme
 import java.time.LocalDate
 import java.time.DateTimeException
 
@@ -67,12 +65,11 @@ class HistoryDateFilterDialog : DialogFragment() {
         val initialEnd = args.getString(ARG_END).orEmpty()
         val hasFilter = initialStart.isNotEmpty() || initialEnd.isNotEmpty()
         val callback = parentFragment as? Callback ?: activity as? Callback
-        val isLight = ThemeHelper.isLightThemeSelected(requireContext())
 
         return ComposeView(requireContext()).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
-                MaterialTheme(colorScheme = if (isLight) lightColorScheme() else darkColorScheme()) {
+                PipePipeComposeTheme(requireContext()) {
                     var startText by rememberSaveable { mutableStateOf(initialStart) }
                     var endText by rememberSaveable { mutableStateOf(initialEnd) }
 

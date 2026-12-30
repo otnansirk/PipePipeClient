@@ -806,8 +806,6 @@
 <string name="enable_eye_protection_summary">Dinamik tema değiştirmeyi devre dışı bırak ve tüm hizmetler için göz koruma teması kullan</string>
 <string name="enable_eye_protection_title">Göz korumasını etkinleştir</string>
 <string name="account">Hesap</string>
-<string name="settings_category_niconico_account_title">NicoNico Hesabı</string>
-<string name="settings_category_bilibili_account_title">BiliBili Hesabı</string>
 <string name="settings_category_youtube_account_title">YouTube Hesabı</string>
 <string name="login_warning">Tokenler yalnızca gerektiğinde kullanılacaktır</string>
 <string name="login_title">Giriş Yap</string>

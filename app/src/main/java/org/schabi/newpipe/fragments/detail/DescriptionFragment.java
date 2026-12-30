@@ -36,7 +36,6 @@ import org.schabi.newpipe.util.NavigationHelper;
 import org.schabi.newpipe.util.OnClickGesture;
 import org.schabi.newpipe.util.external_communication.ShareUtils;
 import org.schabi.newpipe.util.external_communication.TextLinkifier;
-import org.schabi.newpipe.util.service_display.LocalizationService;
 import org.schabi.newpipe.views.NewPipeRecyclerView;
 
 import java.util.*;
@@ -214,18 +213,6 @@ public class DescriptionFragment extends StateSaverFragment {
 
     private void setupMetadata(final LayoutInflater inflater,
                                final LinearLayout layout) {
-        Map<String, String> stats = streamInfo.getStats();
-        if (!stats.isEmpty()) {
-            LocalizationService localizationService = LocalizationService.of(streamInfo.getServiceId());
-            if (localizationService != null) {
-                Map<Integer, String> localized = localizationService.processStats(stats);
-                for (Map.Entry<Integer, String> entry : localized.entrySet()) {
-                    Integer key = entry.getKey();
-                    String value = entry.getValue();
-                    addMetadataItem(inflater, layout, true, key, value);
-                }
-            }
-        }
         addMetadataItem(inflater, layout, false, R.string.metadata_category,
                 streamInfo.getCategory());
 

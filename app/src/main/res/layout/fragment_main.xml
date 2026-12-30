@@ -17,10 +17,29 @@
         app:tabGravity="fill"
         app:tabMinWidth="60dp" />
 
+    <ScrollView
+        android:id="@+id/main_tab_rail_scroll"
+        android:layout_width="80dp"
+        android:layout_height="match_parent"
+        android:layout_alignParentStart="true"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/main_tab_rail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="4dp" />
+    </ScrollView>
+
     <androidx.viewpager.widget.ViewPager
         android:id="@+id/pager"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/main_tab_layout" />
+        android:layout_below="@id/main_tab_layout"
+        android:layout_toEndOf="@id/main_tab_rail_scroll" />
 
 </RelativeLayout>

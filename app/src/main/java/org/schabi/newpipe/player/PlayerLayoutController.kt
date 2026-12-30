@@ -5,13 +5,17 @@ import android.graphics.Color
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
 import android.util.Log
+import android.util.TypedValue
 import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
 import com.google.android.exoplayer2.PlaybackParameters
 import com.google.android.exoplayer2.text.CueGroup
 import org.schabi.newpipe.R
@@ -43,9 +47,9 @@ class PlayerLayoutController(private val player: Player) {
      */
     fun initViews(binding: PlayerBinding) {
         binding.playbackSeekBar.thumb
-            ?.setColorFilter(PorterDuffColorFilter(Color.RED, PorterDuff.Mode.SRC_IN))
+            ?.setColorFilter(PorterDuffColorFilter(Color.WHITE, PorterDuff.Mode.SRC_IN))
         binding.playbackSeekBar.progressDrawable
-            ?.setColorFilter(PorterDuffColorFilter(Color.RED, PorterDuff.Mode.MULTIPLY))
+            ?.setColorFilter(PorterDuffColorFilter(Color.WHITE, PorterDuff.Mode.MULTIPLY))
 
         binding.progressBarLoadingPanel.indeterminateDrawable
             ?.setColorFilter(PorterDuffColorFilter(Color.WHITE, PorterDuff.Mode.MULTIPLY))
@@ -215,6 +219,57 @@ class PlayerLayoutController(private val player: Player) {
         binding.playbackSpeed.setPadding(buttonsPad, buttonsPad, buttonsPad, buttonsPad)
         binding.playbackSpeed.minimumWidth = buttonsMinWidth
         binding.captionTextView.setPadding(buttonsPad, buttonsPad, buttonsPad, buttonsPad)
+        setupTouchTargets(res, player.popupPlayerSelected())
+    }
+
+    /** Large screens (car head units, tablets) get bigger buttons, the popup never does. */
+    private fun setupTouchTargets(res: Resources, popup: Boolean) {
+        val binding = player.binding
+        fun size(popupRes: Int, mainRes: Int) =
+            res.getDimensionPixelSize(if (popup) popupRes else mainRes)
+
+        val button = size(R.dimen.player_popup_button_size, R.dimen.player_main_button_size)
+        val textSize = size(R.dimen.player_popup_text_size, R.dimen.player_main_text_size).toFloat()
+        val iconPadding = res.getDimensionPixelSize(R.dimen.player_main_icon_padding)
+            .coerceAtMost(button / 4)
+
+        listOf(
+            binding.qualityTextView, binding.playbackSpeed, binding.resizeTextView,
+            binding.audioTrackTextView
+        ).forEach {
+            it.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
+            it.updateLayoutParams { height = button }
+        }
+        binding.captionTextView.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
+        binding.captionTextView.minHeight = button
+        listOf(binding.playbackCurrentTime, binding.playbackEndTime, binding.playbackLiveSync)
+            .forEach { it.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize) }
+
+        listOf(
+            binding.playerCloseButton, binding.queueButton, binding.segmentsButton,
+            binding.moreOptionsButton, binding.switchCommentsVisibility, binding.castPipePipe,
+            binding.share, binding.switchMute, binding.sleepTimer, binding.fullScreenButton,
+            binding.screenRotationButton
+        ).forEach {
+            it.scaleType = ImageView.ScaleType.FIT_CENTER
+            it.setPadding(iconPadding, iconPadding, iconPadding, iconPadding)
+            it.updateLayoutParams {
+                width = button
+                height = button
+            }
+        }
+
+        // the bar itself stays thin, only the area that reacts to touch grows
+        binding.playbackSeekBar.updateLayoutParams {
+            height = if (popup) ViewGroup.LayoutParams.WRAP_CONTENT else button
+        }
+
+        val skip = size(R.dimen.player_popup_skip_size, R.dimen.player_main_skip_size)
+        binding.playPreviousButton.updateLayoutParams { height = skip }
+        binding.playNextButton.updateLayoutParams { height = skip }
+        binding.playPauseButton.updateLayoutParams {
+            height = size(R.dimen.player_popup_play_size, R.dimen.player_main_play_size)
+        }
     }
 
     /**

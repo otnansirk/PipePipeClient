@@ -20,7 +20,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
-import androidx.core.content.res.ResourcesCompat;
 import androidx.preference.PreferenceManager;
 import org.schabi.newpipe.R;
 import org.schabi.newpipe.databinding.BulletCommentsPlayerBinding;
@@ -287,9 +286,6 @@ public final class BulletCommentsView extends ConstraintLayout {
                     break;
                 case "sans-serif":
                     fontToBeUsed = Typeface.SANS_SERIF;
-                    break;
-                case "LXGW WenKai Screen":
-                    fontToBeUsed = ResourcesCompat.getFont(context, R.font.lxgw_wenkai);
                     break;
                 default:
                     fontToBeUsed = Typeface.DEFAULT;

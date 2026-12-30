@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- Follows service's primary color -->
+    <!-- Accent background with the window color as text, readable in every theme -->
     <style name="ServiceColoredButton" parent="Widget.AppCompat.Button.Colored">
-        <item name="colorButtonNormal">?attr/colorPrimary</item>
-        <item name="android:textColor">@color/subscribe_text_color</item>
+        <item name="colorButtonNormal">?attr/colorAccent</item>
+        <item name="android:textColor">?attr/windowBackground</item>
         <item name="colorControlHighlight">@color/dark_ripple_color</item>
     </style>
 
@@ -63,7 +63,7 @@
     </style>
 
     <style name="FloatingActionButtonTheme" parent="Widget.Design.FloatingActionButton">
-        <item name="tint">?attr/actionColor</item>
+        <item name="tint">?attr/windowBackground</item>
     </style>
 
     <style name="DarkPopupMenu" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
@@ -106,7 +106,7 @@
 
     <style name="RoundedThumbnailImageView">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">8dp</item>
+        <item name="cornerSize">10dp</item>
     </style>
 
 </resources>

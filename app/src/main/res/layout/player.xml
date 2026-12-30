@@ -183,7 +183,7 @@
                                 android:scrollHorizontally="true"
                                 android:singleLine="true"
                                 android:textColor="@android:color/white"
-                                android:textSize="15sp"
+                                android:textSize="@dimen/player_main_title_text_size"
                                 android:textStyle="bold"
                                 tools:ignore="RtlHardcoded"
                                 tools:text="The Video Title LONG very LONG" />
@@ -198,7 +198,7 @@
                                 android:scrollHorizontally="true"
                                 android:singleLine="true"
                                 android:textColor="@android:color/white"
-                                android:textSize="12sp"
+                                android:textSize="@dimen/player_main_channel_text_size"
                                 tools:text="The Video Artist  LONG very LONG very Long" />
 
                         </LinearLayout>

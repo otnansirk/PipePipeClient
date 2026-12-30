@@ -43,7 +43,7 @@ import java.nio.charset.StandardCharsets
  * overlaid with the headers the stream declares ([Stream.getRequestHeaders]); live manifests
  * use [StreamInfo.getManifestRequestHeaders] instead. A stream is kept in the media cache if
  * it declares so ([Stream.getCacheable]), otherwise by the default of its delivery method.
- * Services that need more than that (YouTube, NicoNico, BiliBili) get a [ServicePlayback];
+ * Services that need more than that (YouTube) get a [ServicePlayback];
  * every other service, including plugins, uses the generic path chosen by [DeliveryMethod].
  */
 object MediaSourceBuilder {
@@ -89,8 +89,6 @@ object MediaSourceBuilder {
 
     private fun playbackOf(info: StreamInfo): ServicePlayback = when (info.serviceId) {
         ServiceList.YouTube.serviceId -> YoutubePlayback
-        ServiceList.NicoNico.serviceId -> NicoNicoPlayback
-        ServiceList.BiliBili.serviceId -> BiliBiliPlayback
         else -> GenericPlayback
     }
 
@@ -384,142 +382,6 @@ object MediaSourceBuilder {
                 request.dataSource, request.initialPositionMs,
             )
         }
-    }
-
-    // endregion
-    // region NicoNico
-
-    private object NicoNicoPlayback : ServicePlayback {
-        private const val COOKIE_MARKER = "#cookie="
-        private const val LENGTH_MARKER = "&length="
-        private const val LIVE_WATCH_URL = "live.nicovideo.jp/watch"
-
-        /**
-         * NicoNico HLS variants carry their session cookie in a `#cookie=...&length=...` URL
-         * fragment (also read by the downloader); it is sent as a `Cookie` header instead.
-         */
-        override fun build(request: Request): MediaSource? {
-            val content = request.stream.content
-            val markerIndex = content.indexOf(COOKIE_MARKER)
-            if (markerIndex < 0) {
-                return null
-            }
-            val fragment = URLDecoder.decode(
-                content.substring(markerIndex + COOKIE_MARKER.length),
-                StandardCharsets.UTF_8.name(),
-            )
-            return request.dataSource.nicoHlsFactory(fragment.substringBefore(LENGTH_MARKER))
-                .createMediaSource(request.mediaItem(content.substring(0, markerIndex)))
-        }
-
-        override fun buildLive(
-            dataSource: PlayerDataSource,
-            url: String,
-            metadata: PlayerMediaItem,
-        ): MediaSource? {
-            if (!url.contains(LIVE_WATCH_URL)) {
-                return null
-            }
-            return dataSource.nicoLiveHlsFactory(url)
-                .createMediaSource(liveMediaItem(url, metadata))
-        }
-    }
-
-    // endregion
-    // region BiliBili
-
-    private object BiliBiliPlayback : ServicePlayback {
-        private val HEADERS = mapOf("Referer" to "https://www.bilibili.com")
-
-        override fun defaultHeaders(info: StreamInfo) = HEADERS
-
-        override fun build(request: Request): MediaSource {
-            val ds = request.dataSource
-            val manifest = BiliBiliDashManifest.create(request.stream, request.info)
-            if (manifest != null) {
-                return ds.dashFactory(request.headers, request.cache(true)).createMediaSource(
-                    parseDashManifest(manifest, request.stream), request.mediaItem()
-                )
-            }
-            val cache = request.cache(!request.info.url.contains("live.bilibili.com"))
-            return ds.progressiveFactory(request.headers, cache)
-                .createMediaSource(request.mediaItem())
-        }
-    }
-
-    /**
-     * A single-representation DASH manifest for a BiliBili stream with known init/index
-     * ranges, so ExoPlayer can seek without downloading the whole file, or `null` if the
-     * stream lacks the data.
-     */
-    private object BiliBiliDashManifest {
-        fun create(stream: Stream, info: StreamInfo): String? {
-            val initStart: Int
-            val initEnd: Int
-            val indexStart: Int
-            val indexEnd: Int
-            val mimeType: String
-            val codecs: String?
-            val bandwidth: Int
-            val extraAttributes: String
-            when (stream) {
-                is AudioStream -> {
-                    initStart = stream.initStart
-                    initEnd = stream.initEnd
-                    indexStart = stream.indexStart
-                    indexEnd = stream.indexEnd
-                    mimeType = "audio/mp4"
-                    codecs = stream.codec
-                    bandwidth = if (stream.bitrate > 0) stream.bitrate else stream.averageBitrate
-                    extraAttributes = ""
-                }
-                is VideoStream -> {
-                    initStart = stream.initStart
-                    initEnd = stream.initEnd
-                    indexStart = stream.indexStart
-                    indexEnd = stream.indexEnd
-                    mimeType = "video/mp4"
-                    codecs = stream.codec
-                    bandwidth = stream.bitrate
-                    extraAttributes = buildString {
-                        if (stream.getWidth() > 0) append(" width=\"${stream.getWidth()}\"")
-                        if (stream.getHeight() > 0) append(" height=\"${stream.getHeight()}\"")
-                        if (stream.getFps() > 0) append(" frameRate=\"${stream.getFps()}\"")
-                    }
-                }
-                else -> return null
-            }
-            if (initEnd <= initStart || indexEnd <= indexStart || bandwidth <= 0 ||
-                codecs.isNullOrEmpty()
-            ) {
-                return null
-            }
-            val contentType = if (stream is AudioStream) "audio" else "video"
-            val duration = maxOf(1L, info.duration)
-            return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
-                "<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"static\" " +
-                "profiles=\"urn:mpeg:dash:profile:isoff-on-demand:2011\" " +
-                "minBufferTime=\"PT1.5S\" mediaPresentationDuration=\"PT${duration}S\">" +
-                "<Period duration=\"PT${duration}S\">" +
-                "<AdaptationSet contentType=\"$contentType\" mimeType=\"$mimeType\" " +
-                "subsegmentAlignment=\"true\">" +
-                "<Representation id=\"${escapeXml(stream.id)}\" bandwidth=\"$bandwidth\" " +
-                "codecs=\"${escapeXml(codecs)}\"$extraAttributes>" +
-                "<BaseURL>${escapeXml(stream.content)}</BaseURL>" +
-                "<SegmentBase indexRange=\"$indexStart-$indexEnd\">" +
-                "<Initialization range=\"$initStart-$initEnd\"/>" +
-                "</SegmentBase>" +
-                "</Representation>" +
-                "</AdaptationSet>" +
-                "</Period>" +
-                "</MPD>"
-        }
-
-        private fun escapeXml(value: String): String = value
-            .replace("&", "&amp;")
-            .replace("\"", "&quot;")
-            .replace("<", "&lt;")
-            .replace(">", "&gt;")
     }
 
     // endregion

@@ -823,8 +823,6 @@
 <string name="enable_eye_protection_summary">Wyłącz dynamiczne zmienianie się motywu i używaj motywu chroniącego oczy dla wszystkich usług</string>
 <string name="enable_eye_protection_title">Włącz ochronę oczu</string>
 <string name="account">Konta</string>
-<string name="settings_category_niconico_account_title">Konto NikoNiko</string>
-<string name="settings_category_bilibili_account_title">Konto BiliBili</string>
 <string name="settings_category_youtube_account_title">Konto YouTube</string>
 <string name="login_warning">Tokeny będą używane tylko w razie potrzeby</string>
 <string name="login_title">Zaloguj się</string>
@@ -1064,7 +1062,6 @@
 <string name="rotate_fullscreen_to_video_orientation_summary">Obróć ekran do orientacji pionowej lub poziomej na podstawie wideo w trybie pełnoekranowym</string>
 <string name="rotation_controls_fullscreen_title">Automatycznie przełączaj tryb pełnoekranowy przy obrocie</string>
 <string name="rotation_controls_fullscreen_summary">Gdy systemowe automatyczne obracanie jest włączone, obrót do orientacji poziomej włącza tryb pełnoekranowy, a obrót do orientacji pionowej z niego wychodzi</string>
-<string name="niconico_login_summary">Tokeny będą używane tylko w razie potrzeby. Strona logowania może nie działać na starszych urządzeniach z przestarzałym WebView.</string>
 <string name="minimize_gesture_control_title">Przesuń w dół, aby zminimalizować</string>
 <string name="minimize_gesture_control_summary">Przesuń w dół na odtwarzaczu, aby zwinąć go do miniodtwarzacza — %s</string>
 <string name="minimize_gesture_none_description">Wyłączone</string>

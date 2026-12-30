@@ -9,14 +9,14 @@
     <dimen name="spacing_nano">2dp</dimen>
 
     <!-- Menu Drawer Dimensions -->
-    <dimen name="drawer_header_content_min_height">120dp</dimen>
+    <dimen name="drawer_header_content_min_height">88dp</dimen>
     <dimen name="drawer_header_padding_top">16dp</dimen>
-    <dimen name="drawer_header_newpipe_icon_size">48dp</dimen>
+    <dimen name="drawer_header_newpipe_icon_size">36dp</dimen>
     <dimen name="drawer_header_newpipe_icon_title_space">12dp</dimen>
     <dimen name="drawer_header_newpipe_title_default_width">150dp</dimen>
     <dimen name="drawer_header_newpipe_title_max_width">200dp</dimen>
     <dimen name="drawer_header_newpipe_title_min_text_size">18sp</dimen>
-    <dimen name="drawer_header_newpipe_title_max_text_size">32sp</dimen>
+    <dimen name="drawer_header_newpipe_title_max_text_size">22sp</dimen>
     <dimen name="drawer_header_service_icon_size">16dp</dimen>
     <dimen name="drawer_header_service_title_text_size">14sp</dimen>
 
@@ -49,7 +49,7 @@
     <dimen name="video_item_search_image_right_margin">6dp</dimen>
     <dimen name="video_item_search_duration_vertical_padding">1sp</dimen>
     <dimen name="video_item_search_duration_horizontal_padding">5sp</dimen>
-    <dimen name="video_item_search_duration_margin">2dp</dimen>
+    <dimen name="video_item_search_duration_margin">4dp</dimen>
     <dimen name="channel_item_grid_padding">12dp</dimen>
     <dimen name="comments_horizontal_padding">16dp</dimen>
     <dimen name="comments_vertical_padding">12dp</dimen>
@@ -61,6 +61,17 @@
     <dimen name="player_main_buttons_padding">6dp</dimen>
     <dimen name="player_popup_buttons_padding">1dp</dimen>
     <dimen name="player_main_buttons_min_width">40dp</dimen>
+    <dimen name="player_main_button_size">36dp</dimen>
+    <dimen name="player_main_icon_padding">6dp</dimen>
+    <dimen name="player_main_play_size">60dp</dimen>
+    <dimen name="player_main_skip_size">40dp</dimen>
+    <dimen name="player_main_text_size">14sp</dimen>
+    <dimen name="player_main_title_text_size">15sp</dimen>
+    <dimen name="player_main_channel_text_size">12sp</dimen>
+    <dimen name="player_popup_button_size">36dp</dimen>
+    <dimen name="player_popup_play_size">60dp</dimen>
+    <dimen name="player_popup_skip_size">40dp</dimen>
+    <dimen name="player_popup_text_size">14sp</dimen>
     <dimen name="player_notification_thumbnail_width">200dp</dimen>
 
     <!-- Miscellaneous -->

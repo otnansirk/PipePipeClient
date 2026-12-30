@@ -86,7 +86,7 @@ public class StreamInfoItemHolder extends InfoItemHolder {
 
         if (item.requiresMembership()) {
             itemDurationView.setText(R.string.paid_video);
-            itemDurationView.setBackgroundColor(ContextCompat.getColor(itemBuilder.getContext(),
+            itemDurationView.setBackgroundTintList(ContextCompat.getColorStateList(itemBuilder.getContext(),
                     R.color.paid_video_background_color));
             itemDurationView.setVisibility(View.VISIBLE);
             final StreamStateEntity paidState = historyRecordManager.loadStreamState(infoItem)
@@ -101,7 +101,7 @@ public class StreamInfoItemHolder extends InfoItemHolder {
             }
         } else if (item.getDuration() > 0) {
             itemDurationView.setText(Localization.getDurationString(item.getDuration()));
-            itemDurationView.setBackgroundColor(ContextCompat.getColor(itemBuilder.getContext(),
+            itemDurationView.setBackgroundTintList(ContextCompat.getColorStateList(itemBuilder.getContext(),
                     R.color.duration_background_color));
             itemDurationView.setVisibility(View.VISIBLE);
 
@@ -118,7 +118,7 @@ public class StreamInfoItemHolder extends InfoItemHolder {
         } else if (item.getStreamType() == StreamType.LIVE_STREAM
                 || item.getStreamType() == StreamType.AUDIO_LIVE_STREAM) {
             itemDurationView.setText(R.string.duration_live);
-            itemDurationView.setBackgroundColor(ContextCompat.getColor(itemBuilder.getContext(),
+            itemDurationView.setBackgroundTintList(ContextCompat.getColorStateList(itemBuilder.getContext(),
                     R.color.live_duration_background_color));
             itemDurationView.setVisibility(View.VISIBLE);
             itemProgressView.setVisibility(View.GONE);

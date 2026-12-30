@@ -169,8 +169,19 @@ public final class DeviceUtils {
         }
 
         // else automatically determine whether we are in a tablet or not
-        return (context.getResources().getConfiguration().screenLayout
-                & Configuration.SCREENLAYOUT_SIZE_MASK) >= Configuration.SCREENLAYOUT_SIZE_LARGE;
+        return isLargeScreen(context.getResources().getConfiguration());
+    }
+
+    /**
+     * Same threshold as the {@code sw480dp} resources. The size buckets are not enough: a car head
+     * unit with 1280x720 pixels at 240 dpi (853x480dp) is reported as a normal screen.
+     *
+     * @param configuration the configuration to check
+     * @return whether the screen is that of a tablet or a head unit rather than of a phone
+     */
+    public static boolean isLargeScreen(@NonNull final Configuration configuration) {
+        return configuration.smallestScreenWidthDp >= 480
+                || configuration.isLayoutSizeAtLeast(Configuration.SCREENLAYOUT_SIZE_LARGE);
     }
 
     public static boolean isConfirmKey(final int keyCode) {

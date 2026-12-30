@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <bool name="leak_canary_add_launcher_icon">false</bool>
+    <!-- Main tabs as a vertical rail on the side instead of a horizontal bar -->
+    <bool name="use_tab_rail">false</bool>
 </resources>
